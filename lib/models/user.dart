@@ -16,7 +16,7 @@ class User {
   factory User.fromJson(Map<String, dynamic> json) {
     // Debug: ver qué datos recibimos
     print('Parsing user JSON: $json');
-    
+
     // Parsear ID de forma segura
     int userId;
     if (json['id'] == null) {
@@ -28,7 +28,7 @@ class User {
     } else {
       throw Exception('Invalid user ID type: ${json['id'].runtimeType}');
     }
-    
+
     return User(
       id: userId,
       username: json['username']?.toString() ?? '',

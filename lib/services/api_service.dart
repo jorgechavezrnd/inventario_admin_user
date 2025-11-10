@@ -136,8 +136,10 @@ class ApiService {
       final data = jsonDecode(response.body);
 
       if (response.statusCode == 200) {
-        final userJson = Map<String, dynamic>.from(data['user'] as Map<String, dynamic>);
-        
+        final userJson = Map<String, dynamic>.from(
+          data['user'] as Map<String, dynamic>,
+        );
+
         // Asegurar que existan timestamps
         if (userJson['created_at'] == null) {
           userJson['created_at'] = DateTime.now().toIso8601String();
@@ -145,7 +147,7 @@ class ApiService {
         if (userJson['updated_at'] == null) {
           userJson['updated_at'] = DateTime.now().toIso8601String();
         }
-        
+
         return User.fromJson(userJson);
       } else if (response.statusCode == 401) {
         throw Exception('TOKEN_EXPIRED');

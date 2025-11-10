@@ -21,11 +21,11 @@ class AuthResponse {
     return AuthResponse(
       success: json['success'] as bool,
       message: json['message'] as String,
-      user: json['user'] != null 
-          ? UserInfo.fromJson(json['user'] as Map<String, dynamic>) 
+      user: json['user'] != null
+          ? UserInfo.fromJson(json['user'] as Map<String, dynamic>)
           : null,
-      tokens: json['tokens'] != null 
-          ? Tokens.fromJson(json['tokens'] as Map<String, dynamic>) 
+      tokens: json['tokens'] != null
+          ? Tokens.fromJson(json['tokens'] as Map<String, dynamic>)
           : null,
       authType: json['authType'] as String?,
       loginTime: json['loginTime'] as String?,

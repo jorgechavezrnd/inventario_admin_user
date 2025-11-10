@@ -44,11 +44,11 @@ class UsersProvider with ChangeNotifier {
 
     try {
       await _apiService.createUser(token, username, password, role);
-      
+
       // Recargar lista completa desde el backend en lugar de agregar el usuario retornado
       // Esto evita problemas con campos faltantes en la respuesta
       await fetchUsers(token);
-      
+
       _isLoading = false;
       notifyListeners();
       return true;

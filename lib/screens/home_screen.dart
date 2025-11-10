@@ -18,7 +18,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _loadUsers();
+    // Cargar usuarios después de que el widget esté construido
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadUsers();
+    });
   }
 
   Future<void> _loadUsers() async {
@@ -76,8 +79,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (shouldLogout == true) {
       if (!mounted) return;
-      await context.read<AuthProvider>().logout();
-      context.read<UsersProvider>().clearUsers();
+      final authProvider = context.read<AuthProvider>();
+      final usersProvider = context.read<UsersProvider>();
+
+      await authProvider.logout();
+      usersProvider.clearUsers();
+
       if (!mounted) return;
       Navigator.of(context).pushReplacementNamed('/login');
     }
